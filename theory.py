@@ -28,3 +28,27 @@ def get_student_params(student_id: str) -> dict[str, int]:
     }
 
 
+def _load_params() -> dict[str, int]:
+    """Read student_id from student.json and return personalized coefficients."""
+    student_file = Path(__file__).resolve().parent / "student.json"
+    data = json.loads(student_file.read_text(encoding="utf-8"))
+    return get_student_params(str(data["student_id"]).strip())
+
+
+def snippet_complexities() -> dict[str, str]:
+    """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
+    return {
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
+    }
+
+
+def big_o_witness() -> tuple[float, int]:
+    """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2)."""
+    p = _load_params()
+    c = p["a1"] + p["b1"] + p["d1"]
+    n0 = 1
+    return (c, n0)
